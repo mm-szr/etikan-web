@@ -931,7 +931,7 @@ footer a { color: var(--ink); padding: 8px 0; display: inline-block; }
         <div>
           <p class="c-colhd">Las etiquetas</p>
           <div class="c-stage" role="img" aria-label="Las ocho etiquetas: sin Etikan, mezcladas (A, C, B, A, B, C, A, B); con Etikan, agrupadas por estante: tres Anteojos de sol, tres Clip-on azul y dos Fundas rígidas."><span class="t A" data-k="A" style="left:16px">A</span><span class="t C" data-k="C" style="left:60px">C</span><span class="t B" data-k="B" style="left:104px">B</span><span class="t A" data-k="A" style="left:148px">A</span><span class="t B" data-k="B" style="left:192px">B</span><span class="t C" data-k="C" style="left:236px">C</span><span class="t A" data-k="A" style="left:280px">A</span><span class="t B" data-k="B" style="left:324px">B</span><span class="u">ESTANTE 1</span><span class="u">ESTANTE 2</span><span class="u">ESTANTE 3</span></div>
-          <p class="c-caption" aria-live="polite">Los pedidos se despachan por orden de llegada</p>
+          <p class="c-caption" aria-live="polite">Los pedidos se preparan por orden de llegada</p>
         </div>
         <div class="c-lists">
           <p class="c-colhd">Listado de preparación</p>
@@ -1185,7 +1185,7 @@ footer a { color: var(--ink); padding: 8px 0; display: inline-block; }
   if (!panel) return;
   var stage = panel.querySelector(".c-stage"), cap = panel.querySelector(".c-caption");
   var fichas = [].slice.call(stage.querySelectorAll(".t")), heads = [].slice.call(stage.querySelectorAll(".u"));
-  var GRUPOS = ["AAA", "BBB", "CC"], FRASE = { sin: "Los pedidos se despachan por orden de llegada", con: "Etikan agrupa los pedidos para optimizar tu despacho" };
+  var GRUPOS = ["AAA", "BBB", "CC"], FRASE = { sin: "Los pedidos se preparan por orden de llegada", con: "Etikan agrupa los pedidos para optimizar tu armado" };
   var quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var escalon = quieto ? 0 : 0.14, durMov = escalon ? 0.7 : 0.6;
   var auto = null, pase = [];
