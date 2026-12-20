@@ -54,7 +54,7 @@
 /* ===== Fuente: la misma de las tablas que imprime el programa (Roboto Condensed, Apache 2.0), servida desde el sitio ===== */
 @font-face {
   font-family: "Etikan Display";
-  src: url("fonts/RobotoCondensed-Bold.ttf") format("truetype");
+  src: url("fonts/RobotoCondensed-Bold.woff2") format("woff2"), url("fonts/RobotoCondensed-Bold.ttf") format("truetype");
   font-weight: 700;
   font-display: swap;
 }
@@ -856,6 +856,66 @@ footer a { color: var(--ink); padding: 8px 0; display: inline-block; }
 .orden .c-panel[data-modo="sin"] .c-sin, .orden .c-panel[data-modo="sin"] .rc-sin { animation: entra .6s ease backwards; }
 @media (prefers-reduced-motion: reduce) { .orden .c-sin, .orden .c-con, .orden .rc, .orden .c-caption { transition: none; animation: none; } }
 .c-ruta:not(.visto) .ruta, .c-ruta:not(.visto) .bd { animation-play-state: paused; }
+
+/* ===== Pulido 2026-12-20: Insumos con las cifras arriba ===== */
+.gc .i-dos.arriba { margin: 0 0 40px; }
+
+/* ===== Pulido 2026-12-20: celular ===== */
+/* 1. Cabecera fija y menú, debajo de 960 px */
+.menu-b { display: none; flex: none; width: 44px; height: 44px; place-items: center; margin-left: 2px; padding: 0; border: 1px solid var(--hair); border-radius: 10px; background: var(--paper); color: var(--heading); cursor: pointer; }
+.menu-b svg { width: 22px; height: 22px; }
+.menu-b .x, .top.abierto .menu-b .h { display: none; }
+.top.abierto .menu-b .x { display: block; }
+.menu-b:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+@media (max-width: 959px) {
+  html { scroll-padding-top: 76px; }
+  .top { position: sticky; top: 0; z-index: 50; }
+  .menu-b { display: grid; }
+  .top nav { position: absolute; left: 0; right: 0; top: 100%; margin: 0; flex-direction: column; gap: 0; padding: 4px 16px 12px; background: var(--ground); border-bottom: 1px solid var(--hair); box-shadow: 0 14px 24px rgba(16,24,40,.14); }
+  .top.abierto nav { display: flex; }
+  .top nav a { padding: 14px 4px; font-size: 1.05rem; border-bottom: 1px solid var(--hair); }
+  .top nav a:last-child { border-bottom: 0; }
+}
+@media (max-width: 359px) { .brand span { display: none; } }
+
+/* 2. Etiquetas: una por vez en celular, con el mismo interruptor del beneficio 1 */
+.orden .seg.etq-seg { display: none; }
+@media (max-width: 720px) {
+  .orden .seg.etq-seg { display: flex; width: max-content; margin: 0 auto 22px; }
+  #tabla .cmp[data-ver="sin"] .vs-side.der, #tabla .cmp[data-ver="con"] .vs-side.izq { display: none; }
+}
+
+/* 3. Insumos: las dos pilas lado a lado, cada una con sus rótulos debajo */
+@media (max-width: 999px) {
+  .gc .pilas { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "ml etk" "izq der"; column-gap: 16px; row-gap: 14px; align-items: end; }
+  .gc .pml { grid-area: ml; } .gc .petk { grid-area: etk; } .gc .cos.izq { grid-area: izq; } .gc .cos.der { grid-area: der; }
+  .gc .cos { align-self: start; margin: 4px 0 0; gap: 8px; }
+  .gc .co { padding-left: 16px; font-size: .95rem; }
+  .gc .co::before { width: 9px; height: 9px; }
+  .gc .pila { --w: min(calc(50vw - 36px), 300px); }
+  .gc .corchete span { font-size: clamp(.9rem, 4.2vw, 1.35rem); }
+}
+
+/* 4. Versiones: la altura mínima de los ítems solo hace falta con las dos tarjetas lado a lado */
+@media (max-width: 819px) { #versiones .vent li { min-height: 0; } }
+
+/* 5. Un poco menos de aire entre secciones en celular */
+@media (max-width: 600px) { section { padding: 44px 0; } }
+
+/* 7. Marca de bultos: tamaño relativo al ancho de la etiqueta (en celular hoy da casi cero) */
+.annot.der .pic { container-type: inline-size; }
+.annot .bulto { font-size: 5.2cqw; }
+
+/* ===== Pulido 2026-12-20: animaciones al bajar (B) ===== */
+/* Aparición al bajar: solo si el script corre (html.ap-on). Sin script, todo se ve. */
+html.ap-on .ap { opacity: 0; transform: translateY(16px); transition: opacity .6s ease-out, transform .6s cubic-bezier(.2,.7,.2,1); }  /* el retraso lo pone el script */
+html.ap-on .ap.visto { opacity: 1; transform: none; }
+
+/* B: rótulos con líneas (pilas de Insumos y etiquetas de envío): cada frase aparece cuando llega su línea */
+html.ap-b .fr { opacity: 0; transition: opacity .45s ease-out; }
+html.ap-b .fr.ve { opacity: 1; }
+/* B: la línea punteada de «¿Cómo funciona?» se dibuja a medida que se baja */
+html.ap-b .cf .L1 .bk::before { clip-path: inset(0 0 calc((1 - var(--p, 0)) * 100%) 0); }
 </style>
 </head>
 <body>
@@ -867,7 +927,7 @@ footer a { color: var(--ink); padding: 8px 0; display: inline-block; }
       <img src="img/logo-etikan-transparente.png" alt="" width="48" height="48">
       <span>ETIKAN</span>
     </a>
-    <nav aria-label="Secciones">
+    <nav id="secciones" aria-label="Secciones">
       <a href="#beneficios">Beneficios</a>
       <a href="#estadisticas">Estadísticas</a>
       <a href="#ahorro">Ahorro</a>
@@ -876,6 +936,7 @@ footer a { color: var(--ink); padding: 8px 0; display: inline-block; }
       <a href="#preguntas">Preguntas</a>
     </nav>
     <a class="btn" href="https://calendar.app.google/nGJdiD3RodHS95QaA" target="_blank" rel="noopener">Agendá una demo</a>
+    <button class="menu-b" type="button" aria-expanded="false" aria-controls="secciones" aria-label="Menú"><svg class="h" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
   </div>
 </header>
 
@@ -954,7 +1015,8 @@ footer a { color: var(--ink); padding: 8px 0; display: inline-block; }
         <p>Si un pedido trae más productos de los que entran en la tabla, sale una hoja extra con el detalle.</p>
       </div>
       <figure class="proof">
-        <div class="cmp">
+        <div class="seg etq-seg" role="group" aria-label="Ver la etiqueta"><button type="button" data-ver="sin" aria-pressed="true">Sin Etikan</button><button type="button" data-ver="con" aria-pressed="false">Con Etikan</button></div>
+        <div class="cmp" data-ver="sin">
           <div class="vs-side izq" style="--iw:257px">
             <div class="vs-col"><p class="vs-pill sin">Etiqueta estándar de Mercado Libre</p></div>
             <div class="annot izq mal">
@@ -1030,6 +1092,10 @@ footer a { color: var(--ink); padding: 8px 0; display: inline-block; }
   </div>
 
   <h4 class="corte">Insumos</h4>
+  <div class="i-dos v1 arriba">
+    <div class="i-t"><div class="i-top tnum"><p class="n"><b>25&nbsp;%</b><sup>*</sup></p><p class="l">menos papel utilizado por impresión</p></div></div>
+    <div class="i-t"><div class="i-top tnum"><p class="n"><small>hasta</small><b>25&nbsp;%</b><sup>**</sup></p><p class="l">menos tinta por etiqueta</p></div></div>
+  </div>
   <p class="txt c">Impresas en hojas A4, a la misma escala.</p>
   <figure class="pilas-w" id="pilas">
     <div class="pilas">
@@ -1048,10 +1114,6 @@ footer a { color: var(--ink); padding: 8px 0; display: inline-block; }
     <svg class="lineas" aria-hidden="true"></svg>
   </figure>
 
-  <div class="i-dos v1">
-    <div class="i-t"><div class="i-top tnum"><p class="n"><b>25&nbsp;%</b><sup>*</sup></p><p class="l">menos papel utilizado por impresión</p></div></div>
-    <div class="i-t"><div class="i-top tnum"><p class="n"><small>hasta</small><b>25&nbsp;%</b><sup>**</sup></p><p class="l">menos tinta por etiqueta</p></div></div>
-  </div>
 <div class="notas">
   <p>* Estimaciones orientativas, basadas en mediciones y observaciones en operaciones reales. No son una garantía: el ahorro real depende de tu volumen de ventas, de cómo organizás tu depósito, de tu impresora y de otros factores. Ver <a href="terms-of-service.html">Términos del servicio</a>.</p>
   <p>** Estimación basada en la superficie impresa en negro (mm²) de etiquetas estándar de Mercado Libre y de etiquetas de Etikan. El consumo real depende de la impresora, del tóner o cartucho, de la configuración de impresión y del contenido de cada etiqueta.</p>
@@ -1096,7 +1158,7 @@ footer a { color: var(--ink); padding: 8px 0; display: inline-block; }
     <ol class="steps">
       <li><div><h3>Bajás las etiquetas de Mercado Libre</h3><p>Descargás el PDF del día desde Mercado Libre, igual que hoy.</p></div></li>
       <li><div><h3>Lo cargás en Etikan</h3><p>Cargás el PDF del día (Flex, Colecta o las dos juntas); Etikan identifica cada pedido y lo categoriza.</p></div></li>
-      <li><div><h3>Imprimís y despachás</h3><p>Te queda un PDF listo para imprimir: las etiquetas separadas por grupo, ordenadas y optimizadas a tu criterio, con una tabla personalizable que indica qué lleva cada pedido.</p></div></li>
+      <li><div><h3>Imprimís y preparás</h3><p>Te queda un PDF listo para imprimir: las etiquetas separadas por grupo, ordenadas y optimizadas a tu criterio, con una tabla personalizable que indica qué lleva cada pedido.</p></div></li>
     </ol>
   </div>
 </section>
@@ -1374,6 +1436,182 @@ document.querySelectorAll('[data-tabs]').forEach(function (w) {
     });
   });
 });
+</script>
+<script>
+/* Menú de secciones en celular: abre y cierra con el botón, se cierra al elegir, con Escape o tocando afuera. */
+(function () {
+  var top = document.querySelector(".top"), b = top && top.querySelector(".menu-b"), nav = document.getElementById("secciones");
+  if (!b || !nav) return;
+  function poner(abierto) { top.classList.toggle("abierto", abierto); b.setAttribute("aria-expanded", String(abierto)); b.setAttribute("aria-label", abierto ? "Cerrar menú" : "Menú"); }
+  b.addEventListener("click", function () { poner(!top.classList.contains("abierto")); });
+  nav.addEventListener("click", function (e) { if (e.target.closest("a")) poner(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && top.classList.contains("abierto")) { poner(false); b.focus(); } });
+  document.addEventListener("click", function (e) { if (!top.contains(e.target)) poner(false); });
+})();
+</script>
+<script>
+/* Etiquetas en celular: el interruptor muestra una sola (en pantallas anchas se ven las dos y no aparece). */
+(function () {
+  var seg = document.querySelector("#tabla .etq-seg"), cmp = document.querySelector("#tabla .cmp");
+  if (!seg || !cmp) return;
+  seg.querySelectorAll("button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      cmp.dataset.ver = b.dataset.ver;
+      seg.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      if (window.dibujarFlechas) window.dibujarFlechas();
+    });
+  });
+})();
+</script>
+<script>
+/* Aparición de bloques al bajar. Modo B (con momentos), elegido el 2026-12-20. */
+(function () {
+  var modo = "b";
+  var quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (modo === "no" || quieto || !("IntersectionObserver" in window)) return;
+  var html = document.documentElement, B = modo === "b";
+  html.classList.add("ap-on"); if (B) html.classList.add("ap-b");
+
+  var SEL = [
+    "section:not(.hero) h2", "section:not(.hero) h2 + .intro", "#versiones .datos",
+    /* beneficios 1 y 2 */
+    ".orden .parte", ".orden .parte + .intro", ".orden .opanel", "#tabla > div:first-child > p", "#tabla figure.proof",
+    /* beneficio 3: estadísticas */
+    "#estadisticas .cols > div:first-child > *", "#estadisticas .marco", "#estadisticas .online",
+    /* beneficio 4: genera ahorros */
+    ".gc > .corte", ".gc .t-card", ".gc .i-dos > .i-t", ".gc > .txt.c", ".gc .pilas-w", ".gc .notas",
+    /* calculadora */
+    "#calculadora .vb-in", "#calculadora .vb-out", "#calculadora .supuestos",
+    /* cómo se usa, cómo funciona, versiones, preguntas, cierre */
+    ".steps > li", ".cf .pasos > li", ".cf .cierre", "#versiones .vt", "#versiones .notas", ".faq .fg", ".closing h2 ~ *"
+  ];
+  var els = [];
+  SEL.forEach(function (q) { document.querySelectorAll(q).forEach(function (e) { if (els.indexOf(e) < 0) els.push(e); }); });
+  els.sort(function (a, b) { return a.compareDocumentPosition(b) & 4 ? -1 : 1; });
+  els.forEach(function (e) { e.classList.add("ap"); });
+
+  /* Orden dentro de cada grupo (hermanos): nunca aparece uno antes que los anteriores, y el escalón se
+     cuenta en el tiempo real, aunque el navegador avise en tandas distintas. «¿Cómo se usa?» va de a uno. */
+  var ultimo = new Map();
+  function revelar(e) {
+    if (e.classList.contains("visto")) return;
+    var p = e.parentElement;
+    Array.prototype.forEach.call(p.children, function (h) {
+      if (h !== e && h.classList.contains("ap") && !h.classList.contains("visto") && (h.compareDocumentPosition(e) & 4)) revelar(h);
+    });
+    var paso = p.matches(".steps") ? 380 : 90, ahora = performance.now();
+    var inicio = Math.max(ahora, (ultimo.get(p) || -1e9) + paso);
+    ultimo.set(p, inicio);
+    var demora = Math.round(Math.min(inicio - ahora, 1500));
+    e.style.transitionDelay = demora + "ms"; e.classList.add("visto"); io.unobserve(e);
+    if (B && e._alVer) e._alVer(demora);
+  }
+  var io = new IntersectionObserver(function (es) {
+    es.filter(function (x) { return x.isIntersecting; })
+      .sort(function (a, b) { return a.target.compareDocumentPosition(b.target) & 4 ? -1 : 1; })
+      .forEach(function (x) { revelar(x.target); });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+  els.forEach(function (e) { io.observe(e); });
+  if (!B) return;
+
+  /* B1: las cifras de 25 % cuentan desde 0 */
+  document.querySelectorAll(".gc .i-dos > .i-t").forEach(function (t) {
+    var b = t.querySelector(".n b"), meta = parseInt(b.textContent, 10), resto = b.textContent.replace(/^\d+/, "");
+    if (!meta) return;
+    b.textContent = "0" + resto;
+    t._alVer = function (demora) {
+      setTimeout(function () {
+        var t0 = performance.now(), dur = 1100;
+        (function paso(ahora) {
+          var k = Math.min(1, (ahora - t0) / dur), v = Math.round(meta * (1 - Math.pow(1 - k, 3)));
+          b.textContent = v + resto; if (k < 1) requestAnimationFrame(paso);
+        })(t0);
+      }, demora + 150);
+    };
+  });
+
+  /* B2: rótulos con líneas, con las mismas reglas en las pilas de Insumos y en las etiquetas de envío:
+     primero el lado de Mercado Libre (lo malo) y después el de Etikan (lo bueno); en cada lado, las marcas
+     sobre la imagen de a una, de cada marca sale su línea y, cuando llega, aparece su frase. Si las líneas
+     se vuelven a dibujar (carga de la fuente, cambio de tamaño), se respeta lo ya mostrado. Sin líneas
+     (pantallas angostas): cada marca y enseguida su frase. */
+  var espera = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+  function secuencia(cont, lados, observar) {
+    var items = lados[0].concat(lados[1]), hecho = items.map(function () { return 0; });
+    items.forEach(function (it) { it.frase.classList.add("fr"); });
+    function preparar() {
+      items.forEach(function (it, i) {
+        var m = it.marca(), p = it.linea();
+        if (m) { m.style.transition = "none"; m.style.opacity = hecho[i] >= 1 ? 1 : 0; }
+        if (p) {
+          var L = p.getTotalLength();
+          p.style.transition = "none"; p.style.strokeDasharray = L + " " + L;
+          p.style.strokeDashoffset = hecho[i] >= 2 ? 0 : -L;  /* -L: la línea crece desde la marca */
+        }
+      });
+    }
+    function marca(i) { hecho[i] = Math.max(hecho[i], 1); var m = items[i].marca(); if (m) { m.style.transition = "opacity .25s ease-out"; m.style.opacity = 1; } }
+    function frase(i) { hecho[i] = 3; items[i].frase.classList.add("ve"); }
+    function linea(i) {
+      hecho[i] = Math.max(hecho[i], 2); var p = items[i].linea();
+      if (!p) { setTimeout(function () { frase(i); }, 250); return; }
+      p.style.transition = "none"; p.getBoundingClientRect();
+      setTimeout(function () { p.style.transition = "stroke-dashoffset .6s ease-out"; p.style.strokeDashoffset = 0; }, 20);
+      setTimeout(function () { frase(i); }, 620);
+    }
+    async function correr() {
+      await espera(450);
+      var base = 0;
+      for (var l = 0; l < lados.length; l++) {
+        var n = lados[l].length, a;
+        for (a = 0; a < n; a++) { marca(base + a); await espera(140); }
+        await espera(160);
+        for (a = 0; a < n; a++) { linea(base + a); await espera(200); }
+        base += n;
+        await espera(700);
+      }
+      cont.classList.add("trazado");
+    }
+    observar.forEach(function (o) { new MutationObserver(preparar).observe(o, { childList: true, subtree: true }); });
+    preparar();
+    cont._alVer = function () { correr(); };
+  }
+
+  /* pilas de Insumos: marca = punto sobre la hoja, línea = la del rótulo, frase = el rótulo */
+  var fig = document.getElementById("pilas");
+  if (fig) {
+    var svgP = fig.querySelector("svg.lineas"), itP = Array.prototype.map.call(fig.querySelectorAll(".co"), function (c, i) {
+      return { marca: function () { return svgP.querySelectorAll("circle")[i]; }, linea: function () { return svgP.querySelectorAll("path")[i]; }, frase: c };
+    });
+    secuencia(fig, [itP.filter(function (x) { return x.frase.closest(".cos.izq"); }), itP.filter(function (x) { return !x.frase.closest(".cos.izq"); })], [svgP]);
+  }
+
+  /* etiquetas de envío: marca = recuadro sobre la etiqueta, línea = la flecha, frase = la nota */
+  var proof = document.querySelector("#tabla figure.proof");
+  if (proof) {
+    var ladosE = ["izq", "der"].map(function (lado) {
+      var a = proof.querySelector(".annot." + lado);
+      return !a ? [] : Array.prototype.map.call(a.querySelectorAll(".note[data-for]"), function (n, k) {
+        return { marca: function () { return document.getElementById(n.dataset.for); },
+                 linea: function () { var sv = a.querySelector("svg.leaders"); return sv ? sv.querySelectorAll("line")[k] : null; }, frase: n };
+      });
+    });
+    secuencia(proof, ladosE, Array.prototype.slice.call(proof.querySelectorAll(".annot")));
+  }
+
+  /* B3: «¿Cómo funciona?»: la línea de cada paso avanza con el scroll */
+  var bks = document.querySelectorAll(".cf .L1 .bk"), pend = false;
+  function avance() {
+    pend = false;
+    var y = innerHeight * 0.62;
+    bks.forEach(function (bk) {
+      var r = bk.getBoundingClientRect(), p = (y - (r.top + 44)) / Math.max(1, r.height - 50);
+      bk.style.setProperty("--p", Math.max(0, Math.min(1, p)).toFixed(3));
+    });
+  }
+  addEventListener("scroll", function () { if (!pend) { pend = true; requestAnimationFrame(avance); } }, { passive: true });
+  addEventListener("resize", avance); avance();
+})();
 </script>
 </body>
 </html>
