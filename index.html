@@ -916,6 +916,51 @@ html.ap-b .fr { opacity: 0; transition: opacity .45s ease-out; }
 html.ap-b .fr.ve { opacity: 1; }
 /* B: la línea punteada de «¿Cómo funciona?» se dibuja a medida que se baja */
 html.ap-b .cf .L1 .bk::before { clip-path: inset(0 0 calc((1 - var(--p, 0)) * 100%) 0); }
+
+/* ===== 2026-12-20: la aclaración A4 va debajo de las pilas; arriba queda su espacio ===== */
+.gc .i-dos.arriba { margin-bottom: 95px; }
+.gc .pie-a4 { margin: 6px auto 0; }
+
+/* ===== 2026-12-21: el recorrido acompaña el cambio de las fichas ===== */
+.orden .c-panel.desarmando.saliendo .c-caption { opacity: 1; }
+.orden .c-panel.desarmando.saliendo .c-sin, .orden .c-panel.desarmando.saliendo .rc-sin { opacity: 0 !important; transition: opacity .45s ease !important; }
+
+/* ===== 2026-12-21: celular ===== */
+/* 1E: el recorrido es el listado */
+.orden .rl { display: none; }
+@media (max-width: 600px) {
+  .orden .c-panel > :not(.c-switch):not(.rl) { display: none !important; }
+  .orden .c-switch { margin-bottom: 6px; }
+  .orden .rl { display: block; }
+  .orden .rl-frase { text-align: center; margin: 0 0 12px; font: 700 1rem/1.25 var(--display); color: var(--heading); min-height: 2.5em; display: grid; place-items: center; }
+  .orden .rl-cab { display: grid; grid-template-columns: 26px repeat(3, minmax(0, 1fr)); margin-bottom: 4px; }
+  .orden .rl-cab > div { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 0 3px; }
+  .orden .rl-cab .u { width: 100%; font-size: .68rem; }
+  .orden .rl-cab small { display: flex; align-items: center; gap: 4px; min-height: 2.3em; font: 600 .72rem/1.15 var(--body); color: var(--ink-2); }
+  .orden .rl-cab .k { display: inline-grid; place-items: center; width: 1.45em; height: 1.45em; border-radius: 4px; font: 700 .72rem/1 var(--display); flex: none; }
+  .orden .rl-cuerpo { position: relative; height: calc(34px * 8); }
+  .orden .rl-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .orden .rl-svg .banda { fill: #F4F5F7; }
+  .orden .rl-svg .seg { fill: none; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .orden .rl-svg .seg.salto { stroke-width: 3; }
+  .orden .rl-svg .seg.quieto { stroke: #9AA5B1; stroke-width: 2; stroke-dasharray: 1; }
+  .orden .rl-n { position: absolute; left: 0; width: 18px; text-align: right; font: 700 .85rem/34px var(--display); color: var(--ink-2); }
+  .orden .rl .t.rl-t { position: absolute; width: 30px; height: 30px; border-radius: 7px; font-size: 1rem; box-shadow: 0 1px 2px rgba(0,0,0,.18); transition: top .7s cubic-bezier(.2,.8,.2,1); }
+  .orden .rl-cap { text-align: center; margin: 14px 0 0; font-size: 1rem; color: var(--ink); }
+  .orden .rl-cap b { color: #B42318; }
+  .orden .rl.con .rl-cap b { color: #15803D; }
+}
+
+/* 2B: la etiqueta a todo el ancho, recortada debajo de la última marca */
+@media (max-width: 720px) {
+  #tabla .annot .pic img { -webkit-mask-image: linear-gradient(#000 calc(var(--corte) - 9%), transparent var(--corte)); mask-image: linear-gradient(#000 calc(var(--corte) - 9%), transparent var(--corte)); }
+  #tabla .vs-side.izq .annot .pic { --corte: 40%; margin-bottom: calc(var(--iw) * -2.06 * .6); }
+  #tabla .vs-side.der .annot .pic { --corte: 56%; margin-bottom: calc(var(--iw) * -1.678 * .44); }
+  /* centrado: hasta 1119 px todo va pegado a la izquierda (pensado para dos columnas); en una sola columna se centra */
+  #tabla .annot, #tabla .annot.izq, #tabla .annot.der { --iw: min(100%, 380px); }
+  #tabla .vs-side > .vs-col, #tabla .vs-side.izq .vs-col { width: min(100%, 380px); margin-left: auto; margin-right: auto; }
+  #tabla .annot .pic, #tabla .annot.izq .pic { margin-left: auto; margin-right: auto; }
+}
 </style>
 </head>
 <body>
@@ -1002,7 +1047,7 @@ html.ap-b .cf .L1 .bk::before { clip-path: inset(0 0 calc((1 - var(--p, 0)) * 10
       
         <div class="c-ruta" role="img" aria-label="El recorrido de quien arma los pedidos. Sin Etikan, en el orden A C B A B C A B: 7 desplazamientos entre estantes. Con Etikan, A A A B B B C C: 2 desplazamientos.">
           <p class="c-colhd">El recorrido por el depósito</p>
-          <div class="rv"><div class="rc rc-sin"><svg viewBox="0 48 400 270" class="plano" aria-hidden="true"><defs><marker id="fl-a-sin" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:#B42318"/></marker></defs><rect x="14" y="181" width="112" height="38" rx="6" class="es"/><rect x="22" y="189" width="22" height="22" rx="4" style="fill:var(--pA)"/><text x="33" y="204.5" class="kt" style="fill:var(--pA-ink)">A</text><text x="82" y="205" class="et-t">Estante 1</text><rect x="144" y="181" width="112" height="38" rx="6" class="es"/><rect x="152" y="189" width="22" height="22" rx="4" style="fill:var(--pB)"/><text x="163" y="204.5" class="kt" style="fill:var(--pB-ink)">B</text><text x="212" y="205" class="et-t">Estante 2</text><rect x="274" y="181" width="112" height="38" rx="6" class="es"/><rect x="282" y="189" width="22" height="22" rx="4" style="fill:var(--pC)"/><text x="293" y="204.5" class="kt" style="fill:var(--pC-ink)">C</text><text x="342" y="205" class="et-t">Estante 3</text><path d="M72 180 Q197.2 -46.9 322.4 170.0" pathLength="1" class="ruta arcos" style="stroke:#B42318;animation-delay:0.00s;animation-duration:0.6s"/><polygon points="328.0,180.0 317.6,172.7 327.2,167.3" class="bd" style="fill:#B42318;animation-delay:0.55s"/><g class="bd" style="animation-delay:0.36s"><circle cx="200.0" cy="64.0" r="9" style="fill:#B42318"/><text x="200.0" y="67.5" class="bn">1</text></g><path d="M300 220 Q267.4 294.6 234.8 230.1" pathLength="1" class="ruta arcos" style="stroke:#B42318;animation-delay:0.60s;animation-duration:0.6s"/><polygon points="230.0,220.0 239.7,227.8 229.8,232.5" class="bd" style="fill:#B42318;animation-delay:1.15s"/><g class="bd" style="animation-delay:0.96s"><circle cx="265.0" cy="260.0" r="9" style="fill:#B42318"/><text x="265.0" y="263.5" class="bn">2</text></g><path d="M170 220 Q137.4 294.6 104.8 230.1" pathLength="1" class="ruta arcos" style="stroke:#B42318;animation-delay:1.20s;animation-duration:0.6s"/><polygon points="100.0,220.0 109.7,227.8 99.8,232.5" class="bd" style="fill:#B42318;animation-delay:1.75s"/><g class="bd" style="animation-delay:1.56s"><circle cx="135.0" cy="260.0" r="9" style="fill:#B42318"/><text x="135.0" y="263.5" class="bn">3</text></g><path d="M100 180 Q132.6 105.4 165.2 169.9" pathLength="1" class="ruta arcos" style="stroke:#B42318;animation-delay:1.80s;animation-duration:0.6s"/><polygon points="170.0,180.0 160.3,172.2 170.2,167.5" class="bd" style="fill:#B42318;animation-delay:2.35s"/><g class="bd" style="animation-delay:2.16s"><circle cx="135.0" cy="140.0" r="9" style="fill:#B42318"/><text x="135.0" y="143.5" class="bn">4</text></g><path d="M230 180 Q262.6 105.4 295.2 169.9" pathLength="1" class="ruta arcos" style="stroke:#B42318;animation-delay:2.40s;animation-duration:0.6s"/><polygon points="300.0,180.0 290.3,172.2 300.2,167.5" class="bd" style="fill:#B42318;animation-delay:2.95s"/><g class="bd" style="animation-delay:2.76s"><circle cx="265.0" cy="140.0" r="9" style="fill:#B42318"/><text x="265.0" y="143.5" class="bn">5</text></g><path d="M314 220 Q203.2 385.9 92.4 229.3" pathLength="1" class="ruta arcos" style="stroke:#B42318;animation-delay:3.00s;animation-duration:0.6s"/><polygon points="86.0,220.0 96.9,226.2 87.9,232.4" class="bd" style="fill:#B42318;animation-delay:3.55s"/><g class="bd" style="animation-delay:3.36s"><circle cx="200.0" cy="305.3333333333333" r="9" style="fill:#B42318"/><text x="200.0" y="308.8333333333333" class="bn">6</text></g><path d="M86 180 Q132.8 59.5 179.7 169.4" pathLength="1" class="ruta arcos" style="stroke:#B42318;animation-delay:3.60s;animation-duration:0.6s"/><polygon points="184.0,180.0 174.6,171.5 184.8,167.3" class="bd" style="fill:#B42318;animation-delay:4.15s"/><g class="bd" style="animation-delay:3.96s"><circle cx="135.0" cy="117.0" r="9" style="fill:#B42318"/><text x="135.0" y="120.5" class="bn">7</text></g></svg></div><div class="rc rc-con"><svg viewBox="0 48 400 270" class="plano" aria-hidden="true"><defs><marker id="fl-a-con" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:#1F7A3E"/></marker></defs><rect x="14" y="181" width="112" height="38" rx="6" class="es"/><rect x="22" y="189" width="22" height="22" rx="4" style="fill:var(--pA)"/><text x="33" y="204.5" class="kt" style="fill:var(--pA-ink)">A</text><text x="82" y="205" class="et-t">Estante 1</text><rect x="144" y="181" width="112" height="38" rx="6" class="es"/><rect x="152" y="189" width="22" height="22" rx="4" style="fill:var(--pB)"/><text x="163" y="204.5" class="kt" style="fill:var(--pB-ink)">B</text><text x="212" y="205" class="et-t">Estante 2</text><rect x="274" y="181" width="112" height="38" rx="6" class="es"/><rect x="282" y="189" width="22" height="22" rx="4" style="fill:var(--pC)"/><text x="293" y="204.5" class="kt" style="fill:var(--pC-ink)">C</text><text x="342" y="205" class="et-t">Estante 3</text><path d="M100 180 Q132.6 105.4 165.2 169.9" pathLength="1" class="ruta arcos" style="stroke:#1F7A3E;animation-delay:0.00s;animation-duration:0.6s"/><polygon points="170.0,180.0 160.3,172.2 170.2,167.5" class="bd" style="fill:#1F7A3E;animation-delay:0.55s"/><g class="bd" style="animation-delay:0.36s"><circle cx="135.0" cy="140.0" r="9" style="fill:#1F7A3E"/><text x="135.0" y="143.5" class="bn">1</text></g><path d="M230 180 Q262.6 105.4 295.2 169.9" pathLength="1" class="ruta arcos" style="stroke:#1F7A3E;animation-delay:0.60s;animation-duration:0.6s"/><polygon points="300.0,180.0 290.3,172.2 300.2,167.5" class="bd" style="fill:#1F7A3E;animation-delay:1.15s"/><g class="bd" style="animation-delay:0.96s"><circle cx="265.0" cy="140.0" r="9" style="fill:#1F7A3E"/><text x="265.0" y="143.5" class="bn">2</text></g></svg></div></div>
+          <div class="rv"><div class="rc rc-sin"><svg viewBox="0 48 400 270" class="plano" aria-hidden="true"><defs><marker id="fl-a-sin" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:#B42318"/></marker></defs><rect x="14" y="181" width="112" height="38" rx="6" class="es"/><rect x="22" y="189" width="22" height="22" rx="4" style="fill:var(--pA)"/><text x="33" y="204.5" class="kt" style="fill:var(--pA-ink)">A</text><text x="82" y="205" class="et-t">Estante 1</text><rect x="144" y="181" width="112" height="38" rx="6" class="es"/><rect x="152" y="189" width="22" height="22" rx="4" style="fill:var(--pB)"/><text x="163" y="204.5" class="kt" style="fill:var(--pB-ink)">B</text><text x="212" y="205" class="et-t">Estante 2</text><rect x="274" y="181" width="112" height="38" rx="6" class="es"/><rect x="282" y="189" width="22" height="22" rx="4" style="fill:var(--pC)"/><text x="293" y="204.5" class="kt" style="fill:var(--pC-ink)">C</text><text x="342" y="205" class="et-t">Estante 3</text><path d="M72 180 Q197.2 -46.9 322.4 170.0" pathLength="1" class="ruta arcos" style="stroke:#B42318;animation-delay:0.00s;animation-duration:0.3s"/><polygon points="328.0,180.0 317.6,172.7 327.2,167.3" class="bd" style="fill:#B42318;animation-delay:0.28s"/><g class="bd" style="animation-delay:0.18s"><circle cx="200.0" cy="64.0" r="9" style="fill:#B42318"/><text x="200.0" y="67.5" class="bn">1</text></g><path d="M300 220 Q267.4 294.6 234.8 230.1" pathLength="1" class="ruta arcos" style="stroke:#B42318;animation-delay:0.26s;animation-duration:0.3s"/><polygon points="230.0,220.0 239.7,227.8 229.8,232.5" class="bd" style="fill:#B42318;animation-delay:0.53s"/><g class="bd" style="animation-delay:0.43s"><circle cx="265.0" cy="260.0" r="9" style="fill:#B42318"/><text x="265.0" y="263.5" class="bn">2</text></g><path d="M170 220 Q137.4 294.6 104.8 230.1" pathLength="1" class="ruta arcos" style="stroke:#B42318;animation-delay:0.51s;animation-duration:0.32s"/><polygon points="100.0,220.0 109.7,227.8 99.8,232.5" class="bd" style="fill:#B42318;animation-delay:0.80s"/><g class="bd" style="animation-delay:0.70s"><circle cx="135.0" cy="260.0" r="9" style="fill:#B42318"/><text x="135.0" y="263.5" class="bn">3</text></g><path d="M100 180 Q132.6 105.4 165.2 169.9" pathLength="1" class="ruta arcos" style="stroke:#B42318;animation-delay:0.78s;animation-duration:0.36s"/><polygon points="170.0,180.0 160.3,172.2 170.2,167.5" class="bd" style="fill:#B42318;animation-delay:1.11s"/><g class="bd" style="animation-delay:1.00s"><circle cx="135.0" cy="140.0" r="9" style="fill:#B42318"/><text x="135.0" y="143.5" class="bn">4</text></g><path d="M230 180 Q262.6 105.4 295.2 169.9" pathLength="1" class="ruta arcos" style="stroke:#B42318;animation-delay:1.09s;animation-duration:0.44s"/><polygon points="300.0,180.0 290.3,172.2 300.2,167.5" class="bd" style="fill:#B42318;animation-delay:1.49s"/><g class="bd" style="animation-delay:1.35s"><circle cx="265.0" cy="140.0" r="9" style="fill:#B42318"/><text x="265.0" y="143.5" class="bn">5</text></g><path d="M314 220 Q203.2 385.9 92.4 229.3" pathLength="1" class="ruta arcos" style="stroke:#B42318;animation-delay:1.46s;animation-duration:0.56s"/><polygon points="86.0,220.0 96.9,226.2 87.9,232.4" class="bd" style="fill:#B42318;animation-delay:1.98s"/><g class="bd" style="animation-delay:1.80s"><circle cx="200.0" cy="305.3333333333333" r="9" style="fill:#B42318"/><text x="200.0" y="308.8333333333333" class="bn">6</text></g><path d="M86 180 Q132.8 59.5 179.7 169.4" pathLength="1" class="ruta arcos" style="stroke:#B42318;animation-delay:1.94s;animation-duration:0.7s"/><polygon points="184.0,180.0 174.6,171.5 184.8,167.3" class="bd" style="fill:#B42318;animation-delay:2.58s"/><g class="bd" style="animation-delay:2.36s"><circle cx="135.0" cy="117.0" r="9" style="fill:#B42318"/><text x="135.0" y="120.5" class="bn">7</text></g></svg></div><div class="rc rc-con"><svg viewBox="0 48 400 270" class="plano" aria-hidden="true"><defs><marker id="fl-a-con" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:#1F7A3E"/></marker></defs><rect x="14" y="181" width="112" height="38" rx="6" class="es"/><rect x="22" y="189" width="22" height="22" rx="4" style="fill:var(--pA)"/><text x="33" y="204.5" class="kt" style="fill:var(--pA-ink)">A</text><text x="82" y="205" class="et-t">Estante 1</text><rect x="144" y="181" width="112" height="38" rx="6" class="es"/><rect x="152" y="189" width="22" height="22" rx="4" style="fill:var(--pB)"/><text x="163" y="204.5" class="kt" style="fill:var(--pB-ink)">B</text><text x="212" y="205" class="et-t">Estante 2</text><rect x="274" y="181" width="112" height="38" rx="6" class="es"/><rect x="282" y="189" width="22" height="22" rx="4" style="fill:var(--pC)"/><text x="293" y="204.5" class="kt" style="fill:var(--pC-ink)">C</text><text x="342" y="205" class="et-t">Estante 3</text><path d="M100 180 Q132.6 105.4 165.2 169.9" pathLength="1" class="ruta arcos" style="stroke:#1F7A3E;animation-delay:0.00s;animation-duration:0.6s"/><polygon points="170.0,180.0 160.3,172.2 170.2,167.5" class="bd" style="fill:#1F7A3E;animation-delay:0.55s"/><g class="bd" style="animation-delay:0.36s"><circle cx="135.0" cy="140.0" r="9" style="fill:#1F7A3E"/><text x="135.0" y="143.5" class="bn">1</text></g><path d="M230 180 Q262.6 105.4 295.2 169.9" pathLength="1" class="ruta arcos" style="stroke:#1F7A3E;animation-delay:0.60s;animation-duration:0.6s"/><polygon points="300.0,180.0 290.3,172.2 300.2,167.5" class="bd" style="fill:#1F7A3E;animation-delay:1.15s"/><g class="bd" style="animation-delay:0.96s"><circle cx="265.0" cy="140.0" r="9" style="fill:#1F7A3E"/><text x="265.0" y="143.5" class="bn">2</text></g></svg></div></div>
           <p class="rcap rc-sin"><b>7 desplazamientos</b> para armar 8 pedidos.</p><p class="rcap rc-con"><b>2 desplazamientos</b> para los mismos 8 pedidos.</p>
         </div>
       </div>
@@ -1096,7 +1141,6 @@ html.ap-b .cf .L1 .bk::before { clip-path: inset(0 0 calc((1 - var(--p, 0)) * 10
     <div class="i-t"><div class="i-top tnum"><p class="n"><b>25&nbsp;%</b><sup>*</sup></p><p class="l">menos papel utilizado por impresión</p></div></div>
     <div class="i-t"><div class="i-top tnum"><p class="n"><small>hasta</small><b>25&nbsp;%</b><sup>**</sup></p><p class="l">menos tinta por etiqueta</p></div></div>
   </div>
-  <p class="txt c">Impresas en hojas A4, a la misma escala.</p>
   <figure class="pilas-w" id="pilas">
     <div class="pilas">
       <ul class="cos izq" aria-label="Lo que se desperdicia con Mercado Libre">
@@ -1112,6 +1156,7 @@ html.ap-b .cf .L1 .bk::before { clip-path: inset(0 0 calc((1 - var(--p, 0)) * 10
       </ul>
     </div>
     <svg class="lineas" aria-hidden="true"></svg>
+    <figcaption class="txt c pie-a4">Impresas en hojas A4, a la misma escala.</figcaption>
   </figure>
 
 <div class="notas">
@@ -1251,6 +1296,34 @@ html.ap-b .cf .L1 .bk::before { clip-path: inset(0 0 calc((1 - var(--p, 0)) * 10
   var quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var escalon = quieto ? 0 : 0.14, durMov = escalon ? 0.7 : 0.6;
   var auto = null, pase = [];
+
+  /* Al pasar a «Con Etikan», lo de abajo acompaña a las fichas: la fila i del listado se apaga cuando sale
+     la ficha i y la flecha roja k (de la ficha k a la k+1) se borra cuando sale la k+1. Lo tocado se
+     guarda para devolverlo tal cual al volver a «Sin». */
+  var tocados = [];
+  function tocar(e) { tocados.push([e, e.style.cssText]); return e.style; }
+  function rearmar() { tocados.forEach(function (t) { t[0].style.cssText = t[1]; }); tocados = []; panel.classList.remove("desarmando"); }
+  function desarmar() {
+    panel.classList.add("desarmando");
+    cap.textContent = FRASE.con;
+    if (cap.animate) cap.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, easing: "ease-out" });
+    panel.querySelectorAll(".c-sin li").forEach(function (li, i) {
+      var st = tocar(li); st.transition = "opacity .35s ease " + (i * escalon).toFixed(2) + "s"; st.opacity = ".15";
+    });
+    var rs = [].slice.call(panel.querySelectorAll(".rc-sin .ruta"));
+    rs.forEach(function (r) {
+      var st = tocar(r); st.animation = "none"; st.strokeDashoffset = "0";
+      for (var e = r.nextElementSibling; e && e.classList.contains("bd"); e = e.nextElementSibling) { var sb = tocar(e); sb.animation = "none"; sb.opacity = "1"; }
+    });
+    panel.offsetWidth;
+    rs.forEach(function (r, k) {
+      var d = ((k + 1) * escalon).toFixed(2) + "s";
+      r.style.transition = "stroke-dashoffset " + (durMov * 0.7).toFixed(2) + "s ease-in " + d; r.style.strokeDashoffset = "-1";
+      for (var e = r.nextElementSibling; e && e.classList.contains("bd"); e = e.nextElementSibling) { e.style.transition = "opacity .25s ease " + d; e.style.opacity = "0"; }
+    });
+    var rc = panel.querySelector(".rcap.rc-sin");
+    if (rc) { var sr = tocar(rc); sr.transition = "opacity .4s ease"; sr.opacity = ".3"; }
+  }
   function ubicar(modo, sinAnim) {
     var tw = parseFloat(getComputedStyle(stage).getPropertyValue("--t")) || 44, gap = 12, W = stage.clientWidth;
     fichas.forEach(function (f, i) {
@@ -1276,10 +1349,11 @@ html.ap-b .cf .L1 .bk::before { clip-path: inset(0 0 calc((1 - var(--p, 0)) * 10
       });
     }
     if (sinAnim) { stage.offsetWidth; fichas.forEach(function (f) { f.style.transition = ""; }); }
-    pase.forEach(clearTimeout); pase = []; panel.classList.remove("saliendo");
+    pase.forEach(clearTimeout); pase = []; panel.classList.remove("saliendo"); rearmar();
     var tarde = (!sinAnim && escalon && modo === "con") ? (7 * escalon + durMov) * 1000 : 0;
     if (!tarde) { panel.dataset.modo = modo; cap.textContent = FRASE[modo]; }
     else {
+      desarmar();
       pase.push(setTimeout(function () { panel.classList.add("saliendo"); }, Math.max(0, tarde - 450)));
       pase.push(setTimeout(function () { panel.classList.remove("saliendo"); panel.dataset.modo = modo; cap.textContent = FRASE[modo]; }, tarde));
     }
@@ -1299,14 +1373,16 @@ html.ap-b .cf .L1 .bk::before { clip-path: inset(0 0 calc((1 - var(--p, 0)) * 10
   ubicar("sin", true);   /* sin el viaje de entrada desde las posiciones de escritorio */
   reservar();
   var ruta = panel.querySelector(".c-ruta");
-  var arcos = ruta ? ruta.querySelectorAll(".rc-sin .ruta").length : 0;
+  /* el cambio automático llega cuando termina la última flecha roja, más una pausa */
+  var ultima = ruta ? [].slice.call(ruta.querySelectorAll(".rc-sin .ruta")).pop() : null;
+  var finRojo = ultima ? parseFloat(ultima.style.animationDelay) + parseFloat(ultima.style.animationDuration) : 0;
   if (ruta && !quieto && "IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (es) {
       if (!es[0].isIntersecting) return;
       io.disconnect();
       ruta.classList.add("visto");
-      if (panel.dataset.modo === "sin") auto = setTimeout(function () { ubicar("con"); }, (arcos * 0.6 + 1.5) * 1000);
-    }, { threshold: .6 });
+      if (panel.dataset.modo === "sin") auto = setTimeout(function () { ubicar("con"); }, (finRojo + 0.8) * 1000);
+    }, { threshold: .35 });
     io.observe(ruta);
   } else if (ruta) { ruta.classList.add("visto"); }
 })();
@@ -1584,6 +1660,19 @@ document.querySelectorAll('[data-tabs]').forEach(function (w) {
       return { marca: function () { return svgP.querySelectorAll("circle")[i]; }, linea: function () { return svgP.querySelectorAll("path")[i]; }, frase: c };
     });
     secuencia(fig, [itP.filter(function (x) { return x.frase.closest(".cos.izq"); }), itP.filter(function (x) { return !x.frase.closest(".cos.izq"); })], [svgP]);
+    /* pantallas angostas (sin líneas): los rótulos aparecen cuando se ven, primero los rojos y enseguida los verdes */
+    var alVerPilas = fig._alVer;
+    fig._alVer = function (d) {
+      if (getComputedStyle(svgP).display !== "none") return alVerPilas(d);
+      var izq = [].slice.call(fig.querySelectorAll(".cos.izq .co")), der = [].slice.call(fig.querySelectorAll(".cos.der .co"));
+      var ioR = new IntersectionObserver(function (es) {
+        if (!es.some(function (e) { return e.isIntersecting; })) return;
+        ioR.disconnect();
+        izq.forEach(function (c, i) { setTimeout(function () { c.classList.add("ve"); }, 150 + i * 180); });
+        der.forEach(function (c, i) { setTimeout(function () { c.classList.add("ve"); }, 150 + izq.length * 180 + 250 + i * 180); });
+      }, { threshold: 0.6 });
+      ioR.observe(fig.querySelector(".cos.izq"));
+    };
   }
 
   /* etiquetas de envío: marca = recuadro sobre la etiqueta, línea = la flecha, frase = la nota */
@@ -1611,6 +1700,129 @@ document.querySelectorAll('[data-tabs]').forEach(function (w) {
   }
   addEventListener("scroll", function () { if (!pend) { pend = true; requestAnimationFrame(avance); } }, { passive: true });
   addEventListener("resize", avance); avance();
+})();
+</script>
+<script>
+/* 1E: el recorrido es el listado (solo en pantallas de hasta 600 px) */
+(function () {
+  var panel = document.querySelector(".orden .c-panel");
+  if (!panel) return;
+  var SIN = "ACBABCAB".split(""), COL = { A: 0, B: 1, C: 2 }, NOM = { A: "Anteojos de sol", B: "Clip-on azul", C: "Funda rígida" };
+  var FRASE = { sin: "Los pedidos se preparan por orden de llegada", con: "Etikan agrupa los pedidos para optimizar tu preparación de pedidos" };
+  var porFila = { sin: SIN.map(function (_, i) { return i; }) };
+  porFila.con = porFila.sin.slice().sort(function (a, b) { return COL[SIN[a]] - COL[SIN[b]] || a - b; });
+  var fila = { sin: [], con: [] };
+  ["sin", "con"].forEach(function (m) { porFila[m].forEach(function (o, r) { fila[m][o] = r; }); });
+  var rojo = [0.3, 0.3, 0.32, 0.36, 0.44, 0.56, 0.7], solape = 0.85;
+  var pausa = 0.8, ESC = 0.14, MOV = 0.7, ROW = 34, T = 30, G = 26;
+  var NS = "http://www.w3.org/2000/svg";
+
+  var rl = document.createElement("div");
+  rl.className = "rl"; rl.setAttribute("role", "img");
+  rl.setAttribute("aria-label", (panel.querySelector(".c-ruta") || panel).getAttribute("aria-label") || "");
+  rl.innerHTML = '<p class="rl-frase" aria-hidden="true"></p><div class="rl-cab" aria-hidden="true"><span></span>' +
+    ["A", "B", "C"].map(function (k, i) { return '<div><span class="u">ESTANTE ' + (i + 1) + '</span><small><b class="k ' + k + '">' + k + "</b>" + NOM[k] + "</small></div>"; }).join("") +
+    '</div><div class="rl-cuerpo" aria-hidden="true"><svg class="rl-svg"></svg>' +
+    SIN.map(function (_, i) { return '<b class="rl-n" style="top:' + i * ROW + 'px">' + (i + 1) + "</b>"; }).join("") +
+    SIN.map(function (k) { return '<span class="t ' + k + ' rl-t">' + k + "</span>"; }).join("") +
+    '</div><p class="rl-cap" aria-hidden="true"></p>';
+  panel.insertBefore(rl, panel.querySelector(".c-switch").nextSibling);
+  var cuerpo = rl.querySelector(".rl-cuerpo"), svg = rl.querySelector(".rl-svg"), fr = rl.querySelector(".rl-frase"), cap = rl.querySelector(".rl-cap");
+  var fichas = [].slice.call(rl.querySelectorAll(".rl-t"));
+  var modo = "sin", timers = [];
+  function luego(f, s) { timers.push(setTimeout(f, s * 1000)); }
+  function limpiar() { timers.forEach(clearTimeout); timers = []; }
+  function x(c) { var cw = (cuerpo.clientWidth - G) / 3; return G + cw * c + cw / 2; }
+  function y(r) { return ROW * r + ROW / 2; }
+  function contar(n, m) {
+    cap.innerHTML = "<b>" + n + (n === 1 ? " desplazamiento" : " desplazamientos") + "</b> " + (m === "sin" ? "para armar 8 pedidos." : "para los mismos 8 pedidos.");
+  }
+  function frase(m) { fr.textContent = FRASE[m]; fr.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, easing: "ease-out" }); }
+  function ubicar(m, anim) {
+    fichas.forEach(function (f, i) {
+      f.style.transition = anim ? "" : "none";
+      f.style.transitionDelay = anim ? (i * ESC).toFixed(2) + "s" : "0s";
+      f.style.left = (x(COL[SIN[i]]) - T / 2) + "px"; f.style.top = (y(fila[m][i]) - T / 2) + "px";
+    });
+    if (!anim) cuerpo.offsetWidth;
+  }
+  function bandas() {
+    svg.innerHTML = "";
+    var cw = (cuerpo.clientWidth - G) / 3;
+    [0, 1, 2].forEach(function (c) {
+      var r = document.createElementNS(NS, "rect");
+      r.setAttribute("class", "banda"); r.setAttribute("x", G + cw * c + 3); r.setAttribute("y", 0);
+      r.setAttribute("width", cw - 6); r.setAttribute("height", ROW * 8); r.setAttribute("rx", 8);
+      svg.appendChild(r);
+    });
+  }
+  /* los 7 tramos entre pedidos consecutivos; salto = cambia de estante */
+  function tramos(m) {
+    var res = [];
+    for (var r = 0; r < 7; r++) {
+      var a = COL[SIN[porFila[m][r]]], b = COL[SIN[porFila[m][r + 1]]], p = document.createElementNS(NS, "path");
+      var x1 = x(a), y1 = y(r), x2 = x(b), y2 = y(r + 1);
+      p.setAttribute("d", a === b ? "M" + x1 + " " + (y1 + T / 2) + "V" + (y2 - T / 2)
+        : "M" + x1 + " " + y1 + "C" + x1 + " " + (y1 + ROW * 0.7) + " " + x2 + " " + (y2 - ROW * 0.7) + " " + x2 + " " + y2);
+      p.setAttribute("pathLength", "1");
+      p.setAttribute("class", "seg " + (a === b ? "quieto" : "salto"));
+      if (a !== b) p.style.stroke = m === "sin" ? "#B42318" : "#1F7A3E";
+      svg.insertBefore(p, svg.querySelector(".rl-t"));
+      svg.appendChild(p);
+      res.push(p);
+    }
+    return res;
+  }
+  function trazar(p, dur, d) {
+    luego(function () { p.style.transition = "stroke-dashoffset " + dur + "s ease-in-out"; p.style.strokeDashoffset = 0; }, d);
+  }
+  function dibujar(m, rapido) {
+    bandas();
+    var ps = tramos(m), t = 0, n = 0, saltos = 0;
+    ps.forEach(function (p) { p.getBoundingClientRect(); });
+    contar(0, m);
+    ps.forEach(function (p, r) {
+      var salto = p.classList.contains("salto");
+      var dur = rapido ? 0.15 : (m === "sin" ? rojo[r] : (salto ? 0.6 : 0.18));
+      trazar(p, dur, t);
+      if (salto) { saltos++; (function (k) { luego(function () { contar(k, m); }, t + dur); })(saltos); }
+      t += m === "sin" && !rapido ? dur * solape : dur;
+    });
+    return t;
+  }
+  function estatico(m) {
+    bandas(); tramos(m).forEach(function (p) { p.style.strokeDashoffset = 0; });
+    contar(m === "sin" ? 7 : 2, m);
+  }
+  function aCon() {
+    limpiar(); modo = "con"; frase("con");
+    var ps = [].slice.call(svg.querySelectorAll(".seg"));
+    ps.forEach(function (p, r) {   /* el tramo r se borra cuando sale la ficha r+1 */
+      luego(function () { p.style.transition = "stroke-dashoffset .5s ease-in"; p.style.strokeDashoffset = -1; }, (r + 1) * ESC);
+    });
+    cap.style.transition = "opacity .4s"; cap.style.opacity = ".35";
+    ubicar("con", true);
+    luego(function () { rl.classList.add("con"); cap.style.opacity = ""; dibujar("con"); }, 7 * ESC + MOV);
+  }
+  function aSin() {
+    limpiar(); modo = "sin"; frase("sin"); rl.classList.remove("con");
+    [].forEach.call(svg.querySelectorAll(".seg"), function (p) { p.style.transition = "stroke-dashoffset .3s"; p.style.strokeDashoffset = -1; });
+    ubicar("sin", true);
+    luego(function () { dibujar("sin", true); }, 7 * ESC + MOV);
+  }
+  panel.querySelectorAll(".seg button").forEach(function (b) {
+    b.addEventListener("click", function () { if (b.dataset.m !== modo) (b.dataset.m === "con" ? aCon : aSin)(); });
+  });
+  addEventListener("resize", function () { if (rl.offsetParent) { limpiar(); ubicar(modo, false); estatico(modo); rl.classList.toggle("con", modo === "con"); } });
+  fr.textContent = FRASE.sin; ubicar("sin", false); bandas(); tramos("sin"); contar(0, "sin");
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) { estatico("sin"); return; }
+  var io = new IntersectionObserver(function (es) {
+    if (!es[0].isIntersecting) return;
+    io.disconnect();
+    var fin = dibujar("sin");
+    luego(function () { if (modo === "sin") panel.querySelector('.seg [data-m="con"]').click(); }, fin + pausa);
+  }, { threshold: 0.35 });
+  io.observe(cuerpo);
 })();
 </script>
 </body>
