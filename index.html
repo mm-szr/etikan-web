@@ -961,6 +961,12 @@ html.ap-b .cf .L1 .bk::before { clip-path: inset(0 0 calc((1 - var(--p, 0)) * 10
   #tabla .vs-side > .vs-col, #tabla .vs-side.izq .vs-col { width: min(100%, 380px); margin-left: auto; margin-right: auto; }
   #tabla .annot .pic, #tabla .annot.izq .pic { margin-left: auto; margin-right: auto; }
 }
+
+/* ===== 2026-12-27: Genera ahorros es el beneficio 1; la calculadora, una tarjeta dentro ===== */
+.b3 .gc > .parte:first-child { margin-top: 40px; }  /* como el primer beneficio de hoy */
+.b3-calc { margin: 12px 0 56px; }
+.gc > .b3-calc:last-child { margin: 56px 0 0; }
+.b3-calc .calc-t { margin: 0; font: 700 clamp(1.5rem, 4vw, 2.1rem)/1.15 var(--display); color: var(--heading); max-width: 24ch; }
 </style>
 </head>
 <body>
@@ -974,8 +980,8 @@ html.ap-b .cf .L1 .bk::before { clip-path: inset(0 0 calc((1 - var(--p, 0)) * 10
     </a>
     <nav id="secciones" aria-label="Secciones">
       <a href="#beneficios">Beneficios</a>
-      <a href="#estadisticas">Estadísticas</a>
       <a href="#ahorro">Ahorro</a>
+      <a href="#estadisticas">Estadísticas</a>
       <a href="#como-funciona">Cómo funciona</a>
       <a href="#versiones">Versiones</a>
       <a href="#preguntas">Preguntas</a>
@@ -994,10 +1000,10 @@ html.ap-b .cf .L1 .bk::before { clip-path: inset(0 0 calc((1 - var(--p, 0)) * 10
       <h1 id="titulo">Optimizá el armado de tus pedidos de Mercado Libre</h1>
       <p class="lead">Etikan es un software diseñado para vendedores de Mercado Libre que buscan reducir el tiempo de preparación de sus envíos, ya sea para Flex o para Colecta.</p>
       <ul class="beneficios">
-        <li><a href="#ordena">Optimiza el despacho de tus ventas</a></li>
-        <li><a href="#tabla">Todo lo que necesitás para armar y despachar, en la etiqueta</a></li>
-        <li><a href="#estadisticas">Lleva las estadísticas de tus despachos</a></li>
         <li><a href="#ahorro">Genera ahorros de tiempo y dinero</a></li>
+        <li><a href="#ordena">Optimiza tu armado de pedidos</a></li>
+        <li><a href="#tabla">Mejores etiquetas de envío</a></li>
+        <li><a href="#estadisticas">Tus despachos en números</a></li>
       </ul>
       <div class="actions">
         <a class="btn btn-primary" href="https://calendar.app.google/nGJdiD3RodHS95QaA" target="_blank" rel="noopener">
@@ -1029,7 +1035,81 @@ html.ap-b .cf .L1 .bk::before { clip-path: inset(0 0 calc((1 - var(--p, 0)) * 10
   <div class="wrap">
     <h2 id="h-como">¿Qué beneficios tiene para tu depósito?</h2>
 
-    <h3 class="parte" id="ordena"><span class="parte-n">1</span>Optimiza tu armado de pedidos</h3>
+    <div id="ahorro" class="b3">
+      <div class="gc">
+  <h3 class="parte"><span class="parte-n">1</span>Genera ahorros</h3>
+
+  <h4 class="corte">Tiempo</h4>
+  <div class="t-card">
+    <div class="t-num tnum">
+      <p class="n"><b>1&nbsp;h</b></p>
+      <p class="l">menos por día,<br>cada 300 ventas*</p>
+      <p class="m"><b>≈ 22 h</b> por mes*<br><span>con 22 días trabajados</span></p>
+    </div>
+    <div class="t-txt"><p class="txt big">Con 300 ventas por día, estimamos una reducción en el tiempo de preparación de <strong>1 hora por día*</strong>.</p><p class="como">¿Cómo lo logramos?</p><ul class="bul">
+  <li><strong>Optimizando el uso del tiempo:</strong> sin movimientos innecesarios ni idas y vueltas por el depósito.</li>
+  <li><strong>Creando un esquema repetible:</strong> una vez que fijás tu orden (tus agrupaciones y qué productos se embalan primero), el flujo de trabajo queda definido. Hay menos variabilidad y, con la repetición, el equipo trabaja cada vez mejor.</li>
+  <li><strong>Evitando errores y retrabajos:</strong> el rediseño de la etiqueta está pensado para que equivocarse sea difícil: muestra solo lo que hay que armar, con la cantidad bien a la vista, y elimina una de las principales causas de pedidos mal armados.</li>
+</ul></div>
+  </div>
+
+  <h4 class="corte">Insumos</h4>
+  <div class="i-dos v1 arriba">
+    <div class="i-t"><div class="i-top tnum"><p class="n"><b>25&nbsp;%</b></p><p class="l">menos papel utilizado por impresión*</p></div></div>
+    <div class="i-t"><div class="i-top tnum"><p class="n"><small>hasta</small><b>25&nbsp;%</b></p><p class="l">menos tinta por etiqueta**</p></div></div>
+  </div>
+  <figure class="pilas-w" id="pilas">
+    <div class="pilas">
+      <ul class="cos izq" aria-label="Lo que se desperdicia con Mercado Libre">
+        <li class="co mal" data-t="ml" data-x="3.4" data-y="12.5">Imprime información que no aporta valor</li>
+        <li class="co mal" data-t="ml" data-x="3.4" data-y="20">Troquel sobredimensionado</li>
+        <li class="co mal" data-t="ml" data-x="1.6" data-y="78">Espacio desaprovechado</li>
+      </ul>
+      <div class="p pml"><p class="p-tit"><span class="vs-pill sin">Mercado Libre</span></p><div class="pila ml" role="img" aria-label="Cuatro hojas A4 apiladas, de Mercado Libre, con tres etiquetas cada una. En la de arriba están rayados el troquel de cada etiqueta y los márgenes sin usar."><div class="h" style="--i:0"><div class="img-r"><img src="img/etiquetas/ml-a4-estandar.png" width="1263" height="893" loading="lazy" alt=""></div></div><div class="h" style="--i:1"><div class="img-r"><img src="img/etiquetas/ml-a4-estandar.png" width="1263" height="893" loading="lazy" alt=""></div></div><div class="h" style="--i:2"><div class="img-r"><img src="img/etiquetas/ml-a4-estandar.png" width="1263" height="893" loading="lazy" alt=""></div></div><div class="h" style="--i:3"><div class="img-r"><img src="img/etiquetas/ml-a4-estandar.png" width="1263" height="893" loading="lazy" alt=""><svg viewBox="0 0 1263 893" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="pR" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="10" fill="rgba(217,45,32,.55)"/></pattern><pattern id="pT" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="3" height="8" fill="rgba(217,45,32,.38)"/></pattern></defs><path fill="url(#pR)" stroke="#B42318" stroke-width="2" fill-rule="evenodd" d="M0 0H1263V893H0Z M46 42h385v800h-385Z M444 42h385v800h-385Z M841 42h385v800h-385Z"/><path fill="url(#pT)" stroke="#B42318" stroke-width="2" stroke-dasharray="6 4" d="M46 42h385v161h-385Z M444 42h385v161h-385Z M841 42h385v161h-385Z"/></svg></div></div></div><p class="corchete mal"><span>3 etiquetas por hoja</span></p></div>
+      <div class="p petk"><p class="p-tit"><span class="vs-pill con">Etikan</span></p><div class="pila etk" role="img" aria-label="Tres hojas A4 apiladas, de Etikan, con cuatro etiquetas cada una, que ocupan casi toda la hoja."><div class="h" style="--i:0"><div class="img-r"><img src="img/etiquetas/hoja-a4-estandar-p15.png" width="893" height="1263" loading="lazy" alt=""></div></div><div class="h" style="--i:1"><div class="img-r"><img src="img/etiquetas/hoja-a4-estandar-p15.png" width="893" height="1263" loading="lazy" alt=""></div></div><div class="h" style="--i:2"><div class="img-r"><img src="img/etiquetas/hoja-a4-estandar-p15.png" width="893" height="1263" loading="lazy" alt=""></div></div></div><p class="corchete bien"><span>4 etiquetas por hoja</span></p></div>
+      <ul class="cos der" aria-label="Lo que mejora con Etikan">
+        <li class="co bien" data-t="etk" data-x="98.8" data-y="1.6">Imprime lo justo y necesario</li>
+        <li class="co bien" data-t="etk" data-x="100" data-y="50.3">Utiliza toda la hoja</li>
+      </ul>
+    </div>
+    <svg class="lineas" aria-hidden="true"></svg>
+    <figcaption class="txt c pie-a4">Impresas en hojas A4, a la misma escala.</figcaption>
+  </figure>
+
+<div class="notas">
+  <p>* Estimaciones orientativas, basadas en mediciones y observaciones en operaciones reales. No son una garantía: el ahorro real depende de tu volumen de ventas, de cómo organizás tu depósito, de tu impresora y de otros factores. Ver <a href="terms-of-service.html">Términos del servicio</a>.</p>
+  <p>** Estimación basada en la superficie impresa en negro (mm²) de etiquetas estándar de Mercado Libre y de etiquetas de Etikan. El consumo real depende de la impresora, del tóner o cartucho, de la configuración de impresión y del contenido de cada etiqueta.</p>
+
+  <div class="b3-calc vb" id="calculadora" role="group" aria-labelledby="h-ahorro">
+  <h4 class="calc-t" id="h-ahorro">Estimá tu ahorro con Etikan</h4>
+  <div class="vb-g">
+    <div class="vb-in">
+      <h3>Tu operación</h3>
+      <div class="vb-2"><div class="field"><label for="au-ventas">Ventas por día</label><input id="au-ventas" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="au-dias">Días trabajados por mes</label><input id="au-dias" type="text" inputmode="decimal" autocomplete="off"></div></div>
+      <h3>Tus costos</h3>
+      <div class="field"><label for="au-sueldo">Sueldo mensual promedio de un operario ($)</label><p class="ay" id="ay-sueldo">Con 300 ventas diarias, preparar los pedidos lleva cerca de 1 hora menos por día, en una jornada de 8 h.</p><input id="au-sueldo" type="text" inputmode="decimal" autocomplete="off" aria-describedby="ay-sueldo"></div>
+      <div class="vb-2"><div class="field"><label for="au-resma">Costo de una resma A4 (500 hojas) ($)</label><input id="au-resma" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="au-tinta">Gasto mensual en tinta ($)</label><input id="au-tinta" type="text" inputmode="decimal" autocomplete="off"></div></div>
+      <p class="ay">Si imprimís en A4: 25 % menos de hojas y cerca de 25 % menos de tinta por etiqueta.</p>
+    </div>
+    <aside class="vb-out" aria-live="polite">
+      <p class="lbl">Ahorro estimado por mes*</p>
+      <p class="tot" id="au-r-total">—</p>
+      <p class="falta" id="au-r-falta"></p>
+      <dl>
+        <div><dt>Tiempo ahorrado</dt><dd id="au-r-horas">—</dd></div>
+        <div><dt>Mano de obra</dt><dd id="au-r-mano">—</dd></div>
+        <div><dt>Hojas ahorradas</dt><dd id="au-r-hojas">—</dd></div>
+        <div><dt>Papel</dt><dd id="au-r-papel">—</dd></div>
+        <div><dt>Tinta</dt><dd id="au-r-tinta">—</dd></div>
+      </dl>
+    </aside>
+  </div>
+  <p class="supuestos">* Estimaciones orientativas, basadas en mediciones y observaciones en operaciones reales y en los datos que ingresás. No son una garantía: el ahorro real depende de tu volumen de ventas, de cómo organizás tu depósito, de tu impresora y de otros factores. Ver <a href="terms-of-service.html">Términos del servicio</a>.</p>
+</div>
+      </div>
+    </div>
+
+    <h3 class="parte" id="ordena"><span class="parte-n">2</span>Optimiza tu armado de pedidos</h3>
     <p class="intro">Mercado Libre te da los pedidos a preparar en el orden en que entraron las ventas. Etikan los agrupa de la mejor forma, siguiendo tu criterio y las necesidades de tu depósito, para que no pierdas tiempo en el armado.</p>
     <div class="opanel">
       <div class="c-panel" data-modo="sin">
@@ -1055,7 +1135,7 @@ html.ap-b .cf .L1 .bk::before { clip-path: inset(0 0 calc((1 - var(--p, 0)) * 10
     </div>
     <div class="feature vs-feature" id="tabla">
       <div>
-        <h3 class="parte"><span class="parte-n">2</span>Mejores etiquetas de envío</h3>
+        <h3 class="parte"><span class="parte-n">3</span>Mejores etiquetas de envío</h3>
         <p>Etikan te da etiquetas con toda la información necesaria para armar el pedido, reduciendo tiempos de armado y evitando errores.</p>
         <p>Si un pedido trae más productos de los que entran en la tabla, sale una hoja extra con el detalle.</p>
       </div>
@@ -1100,7 +1180,7 @@ html.ap-b .cf .L1 .bk::before { clip-path: inset(0 0 calc((1 - var(--p, 0)) * 10
 
     <!-- ===== 5. ESTADÍSTICAS ===== -->
 <div class="stats clara" id="estadisticas">
-<div class="cols"><div><h3 class="parte"><span class="parte-n">3</span>Tus despachos en números</h3><p class="intro">Etikan registra todo lo que despachás, tanda por tanda. Te permite ver cuánto vendiste por producto o por la agrupación que uses, en el día, la semana, el mes o el período que elijas a través de tablas y gráficos<span class="aclara" tabindex="0" aria-describedby="tt-g-a">*<span class="aclara-tt" role="tooltip" id="tt-g-a">Consultá si tu versión los incluye con nuestro representante de ventas.</span></span>.</p>
+<div class="cols"><div><h3 class="parte"><span class="parte-n">4</span>Tus despachos en números</h3><p class="intro">Etikan registra todo lo que despachás, tanda por tanda. Te permite ver cuánto vendiste por producto o por la agrupación que uses, en el día, la semana, el mes o el período que elijas a través de tablas y gráficos<span class="aclara" tabindex="0" aria-describedby="tt-g-a">*<span class="aclara-tt" role="tooltip" id="tt-g-a">Consultá si tu versión los incluye con nuestro representante de ventas.</span></span>.</p>
 <p class="intro">Todo se puede exportar a Excel, listo para tus dashboards o herramientas de análisis.</p><ul class="items">
   <li><strong>Conocé el perfil de tus envíos</strong><span>Qué parte y qué productos salen por Flex y cuáles por Colecta<span class="aclara" tabindex="0" aria-describedby="tt-e-a">*<span class="aclara-tt" role="tooltip" id="tt-e-a">Consultá si tu versión lo incluye con nuestro representante de ventas.</span></span>.</span></li>
   <li><strong>Medí tu crecimiento</strong><span>Compará contra períodos anteriores para ver la evolución de tus despachos, en ventas y en unidades.</span></li>
@@ -1118,85 +1198,10 @@ html.ap-b .cf .L1 .bk::before { clip-path: inset(0 0 calc((1 - var(--p, 0)) * 10
 </div>
 
 
-    <div id="ahorro" class="b3">
-      <div class="gc">
-  <h3 class="parte"><span class="parte-n">4</span>Genera ahorros</h3>
-
-  <h4 class="corte">Tiempo</h4>
-  <div class="t-card">
-    <div class="t-num tnum">
-      <p class="n"><b>1&nbsp;h</b><sup>*</sup></p>
-      <p class="l">menos por día,<br>cada 300 ventas</p>
-      <p class="m"><b>≈ 22 h</b> por mes*<br><span>con 22 días trabajados</span></p>
-    </div>
-    <div class="t-txt"><p class="txt big">Con 300 ventas por día, estimamos una reducción en el tiempo de preparación de <strong>1 hora por día*</strong>.</p><p class="como">¿Cómo lo logramos?</p><ul class="bul">
-  <li><strong>Optimizando el uso del tiempo:</strong> sin movimientos innecesarios ni idas y vueltas por el depósito.</li>
-  <li><strong>Creando un esquema repetible:</strong> una vez que fijás tu orden (tus agrupaciones y qué productos se embalan primero), el flujo de trabajo queda definido. Hay menos variabilidad y, con la repetición, el equipo trabaja cada vez mejor.</li>
-  <li><strong>Evitando errores y retrabajos:</strong> el rediseño de la etiqueta está pensado para que equivocarse sea difícil: muestra solo lo que hay que armar, con la cantidad bien a la vista, y elimina una de las principales causas de pedidos mal armados.</li>
-</ul></div>
-  </div>
-
-  <h4 class="corte">Insumos</h4>
-  <div class="i-dos v1 arriba">
-    <div class="i-t"><div class="i-top tnum"><p class="n"><b>25&nbsp;%</b><sup>*</sup></p><p class="l">menos papel utilizado por impresión</p></div></div>
-    <div class="i-t"><div class="i-top tnum"><p class="n"><small>hasta</small><b>25&nbsp;%</b><sup>**</sup></p><p class="l">menos tinta por etiqueta</p></div></div>
-  </div>
-  <figure class="pilas-w" id="pilas">
-    <div class="pilas">
-      <ul class="cos izq" aria-label="Lo que se desperdicia con Mercado Libre">
-        <li class="co mal" data-t="ml" data-x="3.4" data-y="12.5">Imprime información que no aporta valor</li>
-        <li class="co mal" data-t="ml" data-x="3.4" data-y="20">Troquel sobredimensionado</li>
-        <li class="co mal" data-t="ml" data-x="1.6" data-y="78">Espacio desaprovechado</li>
-      </ul>
-      <div class="p pml"><p class="p-tit"><span class="vs-pill sin">Mercado Libre</span></p><div class="pila ml" role="img" aria-label="Cuatro hojas A4 apiladas, de Mercado Libre, con tres etiquetas cada una. En la de arriba están rayados el troquel de cada etiqueta y los márgenes sin usar."><div class="h" style="--i:0"><div class="img-r"><img src="img/etiquetas/ml-a4-estandar.png" width="1263" height="893" loading="lazy" alt=""></div></div><div class="h" style="--i:1"><div class="img-r"><img src="img/etiquetas/ml-a4-estandar.png" width="1263" height="893" loading="lazy" alt=""></div></div><div class="h" style="--i:2"><div class="img-r"><img src="img/etiquetas/ml-a4-estandar.png" width="1263" height="893" loading="lazy" alt=""></div></div><div class="h" style="--i:3"><div class="img-r"><img src="img/etiquetas/ml-a4-estandar.png" width="1263" height="893" loading="lazy" alt=""><svg viewBox="0 0 1263 893" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="pR" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="10" fill="rgba(217,45,32,.55)"/></pattern><pattern id="pT" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="3" height="8" fill="rgba(217,45,32,.38)"/></pattern></defs><path fill="url(#pR)" stroke="#B42318" stroke-width="2" fill-rule="evenodd" d="M0 0H1263V893H0Z M46 42h385v800h-385Z M444 42h385v800h-385Z M841 42h385v800h-385Z"/><path fill="url(#pT)" stroke="#B42318" stroke-width="2" stroke-dasharray="6 4" d="M46 42h385v161h-385Z M444 42h385v161h-385Z M841 42h385v161h-385Z"/></svg></div></div></div><p class="corchete mal"><span>3 etiquetas por hoja</span></p></div>
-      <div class="p petk"><p class="p-tit"><span class="vs-pill con">Etikan</span></p><div class="pila etk" role="img" aria-label="Tres hojas A4 apiladas, de Etikan, con cuatro etiquetas cada una, que ocupan casi toda la hoja."><div class="h" style="--i:0"><div class="img-r"><img src="img/etiquetas/hoja-a4-estandar-p15.png" width="893" height="1263" loading="lazy" alt=""></div></div><div class="h" style="--i:1"><div class="img-r"><img src="img/etiquetas/hoja-a4-estandar-p15.png" width="893" height="1263" loading="lazy" alt=""></div></div><div class="h" style="--i:2"><div class="img-r"><img src="img/etiquetas/hoja-a4-estandar-p15.png" width="893" height="1263" loading="lazy" alt=""></div></div></div><p class="corchete bien"><span>4 etiquetas por hoja</span></p></div>
-      <ul class="cos der" aria-label="Lo que mejora con Etikan">
-        <li class="co bien" data-t="etk" data-x="98.8" data-y="1.6">Imprime lo justo y necesario</li>
-        <li class="co bien" data-t="etk" data-x="100" data-y="50.3">Utiliza toda la hoja</li>
-      </ul>
-    </div>
-    <svg class="lineas" aria-hidden="true"></svg>
-    <figcaption class="txt c pie-a4">Impresas en hojas A4, a la misma escala.</figcaption>
-  </figure>
-
-<div class="notas">
-  <p>* Estimaciones orientativas, basadas en mediciones y observaciones en operaciones reales. No son una garantía: el ahorro real depende de tu volumen de ventas, de cómo organizás tu depósito, de tu impresora y de otros factores. Ver <a href="terms-of-service.html">Términos del servicio</a>.</p>
-  <p>** Estimación basada en la superficie impresa en negro (mm²) de etiquetas estándar de Mercado Libre y de etiquetas de Etikan. El consumo real depende de la impresora, del tóner o cartucho, de la configuración de impresión y del contenido de cada etiqueta.</p>
-      </div>
-    </div>
 
   </div>
 </section>
 
-<!-- ===== 4. ESTIMÁ TU AHORRO ===== -->
-<section id="calculadora" class="ahorro vb" aria-labelledby="h-ahorro"><div class="wrap">
-  <h2 id="h-ahorro">Estimá tu ahorro con Etikan</h2>
-  <div class="vb-g">
-    <div class="vb-in">
-      <h3>Tu operación</h3>
-      <div class="vb-2"><div class="field"><label for="au-ventas">Ventas por día</label><input id="au-ventas" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="au-dias">Días trabajados por mes</label><input id="au-dias" type="text" inputmode="decimal" autocomplete="off"></div></div>
-      <h3>Tus costos</h3>
-      <div class="field"><label for="au-sueldo">Sueldo mensual promedio de un operario ($)</label><p class="ay" id="ay-sueldo">Con 300 ventas diarias, preparar los pedidos lleva cerca de 1 hora menos por día, en una jornada de 8 h.</p><input id="au-sueldo" type="text" inputmode="decimal" autocomplete="off" aria-describedby="ay-sueldo"></div>
-      <div class="vb-2"><div class="field"><label for="au-resma">Costo de una resma A4 (500 hojas) ($)</label><input id="au-resma" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="au-tinta">Gasto mensual en tinta ($)</label><input id="au-tinta" type="text" inputmode="decimal" autocomplete="off"></div></div>
-      <p class="ay">Si imprimís en A4: 25 % menos de hojas y cerca de 25 % menos de tinta por etiqueta.</p>
-    </div>
-    <aside class="vb-out" aria-live="polite">
-      <p class="lbl">Ahorro estimado por mes*</p>
-      <p class="tot" id="au-r-total">—</p>
-      <p class="falta" id="au-r-falta"></p>
-      <dl>
-        <div><dt>Tiempo ahorrado</dt><dd id="au-r-horas">—</dd></div>
-        <div><dt>Mano de obra</dt><dd id="au-r-mano">—</dd></div>
-        <div><dt>Hojas ahorradas</dt><dd id="au-r-hojas">—</dd></div>
-        <div><dt>Papel</dt><dd id="au-r-papel">—</dd></div>
-        <div><dt>Tinta</dt><dd id="au-r-tinta">—</dd></div>
-      </dl>
-    </aside>
-  </div>
-  <p class="supuestos">* Estimaciones orientativas, basadas en mediciones y observaciones en operaciones reales y en los datos que ingresás. No son una garantía: el ahorro real depende de tu volumen de ventas, de cómo organizás tu depósito, de tu impresora y de otros factores. Ver <a href="terms-of-service.html">Términos del servicio</a>.</p>
-</div></section>
-
-<!-- ===== 3. ¿CÓMO SE USA? ===== -->
 <section id="como-lo-usas" class="faja" aria-labelledby="h-usas">
   <div class="wrap">
     <h2 id="h-usas">¿Cómo se usa?</h2>
